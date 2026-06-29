@@ -2,22 +2,19 @@ import discord
 from discord.ext import commands
 import aiohttp
 
-# Define o prefixo do bot (ex: !comando)
-bot = commands.Bot(command_prefix="!")
+bot = commands.Bot(command_prefix="$")
 
-# Função que pega piada da API
-async def get_joke():
-    url = "https://official-joke-api.appspot.com/random_joke"
-    async with aiohttp.ClientSession() as session:
-        async with session.get(url) as res:
-            data = await res.json()
-            return f"{data['setup']}\n{data['punchline']}"
-
-# Comando
 @bot.command()
-async def piada(ctx):
-    joke = await get_joke()
-    await ctx.send(joke)
+async def lembretes(cxt):
+    await cxt.send("Não descarte embalagens sem pensar.")
+
+@bot.command()
+async def papel_higienico(cxt):
+    await cxt.send("Economize na hora de usar papel higienico.")
+
+@bot.command()
+async def reutilizar_garrafa(cxt):
+    await cxt.send("Reutilize garrafas pet na hora de beber água.")
 
 # Rodar o bot (coloque seu token aqui)
-bot.run("SEU_TOKEN_AQUI")
+bot.run("MTUyMTIzOTQwMTU0NjM4NzQ3Ng.GwbpFZ.Lotp1rnuLrGg3LkompWVD6JRuujvMYt2PhQOE0")
